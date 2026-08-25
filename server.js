@@ -90,12 +90,12 @@ app.use((error, request, response, next) => {
 
 async function startServer() {
   if (!mongoUri) {
-    throw new Error("MONGODB_URI is missing from config/.env");
+    throw new Error("MONGODB_URI is missing from the environment");
   }
 
   await mongoose.connect(mongoUri);
-  app.listen(port, () => {
-    console.log(`Server is running on http://localhost:${port}`);
+  app.listen(port, "0.0.0.0", () => {
+    console.log(`Server is running on port ${port}`);
   });
 }
 
